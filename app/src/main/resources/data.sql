@@ -1,0 +1,48 @@
+INSERT INTO trips (
+  id, airline, flight_number, origin, origin_code, destination, destination_code,
+  departs_at, arrives_at, price_cents, seats_left
+) VALUES
+  (1, 'Garuda Indonesia', 'GA-402', 'Jakarta', 'CGK', 'Bali', 'DPS',
+    ((timezone('Asia/Jakarta', now()))::date + TIME '09:00') AT TIME ZONE 'Asia/Jakarta',
+    ((timezone('Asia/Jakarta', now()))::date + TIME '11:35') AT TIME ZONE 'Asia/Makassar',
+    185000000, 8),
+  (2, 'Lion Air', 'JT-680', 'Jakarta', 'CGK', 'Bali', 'DPS',
+    ((timezone('Asia/Jakarta', now()))::date + TIME '18:30') AT TIME ZONE 'Asia/Jakarta',
+    ((timezone('Asia/Jakarta', now()))::date + TIME '21:05') AT TIME ZONE 'Asia/Makassar',
+    142000000, 4),
+  (3, 'Citilink', 'QG-500', 'Jakarta', 'CGK', 'Surabaya', 'SUB',
+    ((timezone('Asia/Jakarta', now()))::date + TIME '07:15') AT TIME ZONE 'Asia/Jakarta',
+    ((timezone('Asia/Jakarta', now()))::date + TIME '08:40') AT TIME ZONE 'Asia/Jakarta',
+    96000000, 12),
+  (4, 'Batik Air', 'ID-650', 'Bandung', 'BDO', 'Yogyakarta', 'YIA',
+    ((timezone('Asia/Jakarta', now()))::date + 5 + TIME '10:00') AT TIME ZONE 'Asia/Jakarta',
+    ((timezone('Asia/Jakarta', now()))::date + 5 + TIME '11:10') AT TIME ZONE 'Asia/Jakarta',
+    54000000, 6),
+  (5, 'Garuda Indonesia', 'GA-416', 'Jakarta', 'CGK', 'Bali', 'DPS',
+    ((timezone('Asia/Jakarta', now()))::date + TIME '13:20') AT TIME ZONE 'Asia/Jakarta',
+    ((timezone('Asia/Jakarta', now()))::date + TIME '15:50') AT TIME ZONE 'Asia/Makassar',
+    210000000, 6),
+  (6, 'Super Air Jet', 'IU-770', 'Jakarta', 'CGK', 'Bali', 'DPS',
+    ((timezone('Asia/Jakarta', now()))::date + TIME '06:40') AT TIME ZONE 'Asia/Jakarta',
+    ((timezone('Asia/Jakarta', now()))::date + TIME '09:15') AT TIME ZONE 'Asia/Makassar',
+    98000000, 9),
+  (7, 'Citilink', 'QG-712', 'Jakarta', 'CGK', 'Surabaya', 'SUB',
+    ((timezone('Asia/Jakarta', now()))::date + 1 + TIME '16:05') AT TIME ZONE 'Asia/Jakarta',
+    ((timezone('Asia/Jakarta', now()))::date + 1 + TIME '17:30') AT TIME ZONE 'Asia/Jakarta',
+    89000000, 10),
+  (8, 'Batik Air', 'ID-880', 'Bandung', 'BDO', 'Yogyakarta', 'YIA',
+    ((timezone('Asia/Jakarta', now()))::date + 5 + TIME '15:40') AT TIME ZONE 'Asia/Jakarta',
+    ((timezone('Asia/Jakarta', now()))::date + 5 + TIME '16:55') AT TIME ZONE 'Asia/Jakarta',
+    61000000, 5)
+ON CONFLICT (id) DO UPDATE SET
+  airline = EXCLUDED.airline,
+  flight_number = EXCLUDED.flight_number,
+  origin = EXCLUDED.origin,
+  origin_code = EXCLUDED.origin_code,
+  destination = EXCLUDED.destination,
+  destination_code = EXCLUDED.destination_code,
+  departs_at = EXCLUDED.departs_at,
+  arrives_at = EXCLUDED.arrives_at,
+  price_cents = EXCLUDED.price_cents;
+
+SELECT setval('trips_id_seq', (SELECT MAX(id) FROM trips));

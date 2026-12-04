@@ -1,0 +1,44 @@
+CREATE TABLE IF NOT EXISTS trips (
+  id BIGSERIAL PRIMARY KEY,
+  airline VARCHAR(80),
+  flight_number VARCHAR(20),
+  origin VARCHAR(80) NOT NULL,
+  origin_code VARCHAR(8),
+  destination VARCHAR(80) NOT NULL,
+  destination_code VARCHAR(8),
+  departs_at TIMESTAMPTZ NOT NULL,
+  arrives_at TIMESTAMPTZ,
+  price_cents INTEGER NOT NULL,
+  seats_left INTEGER NOT NULL
+);
+
+ALTER TABLE trips ADD COLUMN IF NOT EXISTS airline VARCHAR(80);
+ALTER TABLE trips ADD COLUMN IF NOT EXISTS flight_number VARCHAR(20);
+ALTER TABLE trips ADD COLUMN IF NOT EXISTS origin_code VARCHAR(8);
+ALTER TABLE trips ADD COLUMN IF NOT EXISTS destination_code VARCHAR(8);
+ALTER TABLE trips ADD COLUMN IF NOT EXISTS arrives_at TIMESTAMPTZ;
+
+CREATE TABLE IF NOT EXISTS bookings (
+  id BIGSERIAL PRIMARY KEY,
+  trip_id BIGINT NOT NULL REFERENCES trips (id),
+  title VARCHAR(20),
+  passenger_name VARCHAR(120) NOT NULL,
+  nationality VARCHAR(80),
+  id_type VARCHAR(40),
+  id_number VARCHAR(40),
+  birth_date DATE,
+  email VARCHAR(180) NOT NULL,
+  phone VARCHAR(40),
+  amount_cents INTEGER NOT NULL,
+  payment_method VARCHAR(40),
+  payment_status VARCHAR(20) NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS title VARCHAR(20);
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS nationality VARCHAR(80);
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS id_type VARCHAR(40);
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS id_number VARCHAR(40);
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS birth_date DATE;
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS phone VARCHAR(40);
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS payment_method VARCHAR(40);
