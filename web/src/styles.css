@@ -1,0 +1,460 @@
+:root {
+  color: #142033;
+  background: #eef3f8;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+.shell {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 28px 20px 72px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.brand {
+  color: #0b5fff;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  font-size: 22px;
+}
+
+nav a, .flight a, .panel a {
+  color: #0b5fff;
+}
+
+a {
+  text-decoration: none;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 12px;
+  color: #5d7190;
+}
+
+h1 {
+  margin: 6px 0 8px;
+  font-size: 36px;
+}
+
+h2 {
+  margin: 4px 0 8px;
+}
+
+.lede {
+  margin-top: 0;
+  color: #44556e;
+}
+
+.hero, .panel, .flight {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(20, 40, 80, 0.06);
+}
+
+.hero, .panel {
+  padding: 24px;
+}
+
+.stack {
+  display: grid;
+  gap: 14px;
+}
+
+.stack > button[type="submit"] {
+  margin-top: 8px;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.title-row h1 {
+  margin: 0;
+}
+
+.back-arrow {
+  justify-self: start;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: #f3f8ff;
+  color: #0b5fff;
+  border: 1px solid #d5dfec;
+  border-radius: 10px;
+  font-size: 24px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.search-bar {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: #44556e;
+}
+
+.field-label {
+  display: block;
+}
+
+.req {
+  color: #ff5e1f;
+}
+
+nav a.nav-bookings {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #0b5fff;
+  color: white;
+  font-weight: 700;
+}
+
+input, select, button {
+  font: inherit;
+}
+
+input, select {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #d5dfec;
+  background: #f8fbff;
+  color: inherit;
+}
+
+button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #ff5e1f;
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button.ghost, .hints button.ghost {
+  background: white;
+  color: #0b5fff;
+  border: 1px solid #c9d8ee;
+}
+
+.depart-field {
+  position: relative;
+}
+
+.depart-slot {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: #44556e;
+}
+
+.depart-trigger {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  width: 100%;
+  background: #f8fbff;
+  color: #142033;
+  border: 1px solid #d5dfec;
+  text-align: left;
+}
+
+.depart-label {
+  font-size: 12px;
+  color: #5d7190;
+  font-weight: 600;
+}
+
+.city-list {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.city-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: #f8fbff;
+  color: #142033;
+  border: 1px solid #d5dfec;
+}
+
+.city-option:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.city-option.selected {
+  background: #0b5fff;
+  color: white;
+  border-color: #0b5fff;
+}
+
+.city-option span {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.calendar-pop {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 340px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(20, 40, 80, 0.16);
+}
+
+.calendar-week, .calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  align-items: center;
+}
+
+.calendar-title {
+  margin: 0 0 10px;
+  text-align: center;
+  font-weight: 800;
+}
+
+.calendar-head {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 32px;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.calendar-jump {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+
+.calendar-jump input {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  font-size: 13px;
+}
+
+.calendar-head > button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: #f3f8ff;
+  color: #0b5fff;
+}
+
+.day:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.calendar-head button, .day {
+  background: transparent;
+  color: #142033;
+  border: 0;
+  padding: 8px 0;
+}
+
+.calendar-week {
+  color: #5d7190;
+  font-size: 12px;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.day.selected {
+  background: #0b5fff;
+  color: white;
+  border-radius: 10px;
+}
+
+.calendar-confirm {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sort-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.results-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+}
+
+.hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.flights {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.flight {
+  display: grid;
+  grid-template-columns: 1.3fr 1.4fr auto;
+  gap: 18px;
+  align-items: center;
+  padding: 18px;
+}
+
+.airline, .leg {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #e7f0ff;
+  color: #0b5fff;
+  font-weight: 800;
+}
+
+.leg {
+  justify-content: space-between;
+}
+
+.path {
+  min-width: 90px;
+  text-align: center;
+  color: #5d7190;
+  font-size: 12px;
+}
+
+.path i {
+  display: block;
+  height: 2px;
+  margin: 6px 0;
+  background: linear-gradient(90deg, #0b5fff, #ff5e1f);
+}
+
+.fare {
+  text-align: right;
+}
+
+.fare p, .airline p, .leg p {
+  margin: 4px 0 0;
+  color: #5d7190;
+}
+
+.price {
+  font-size: 22px;
+  font-weight: 800;
+  color: #ff5e1f;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.methods {
+  display: grid;
+  gap: 8px;
+}
+
+.method {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid #d5dfec;
+  border-radius: 12px;
+}
+
+.method.selected {
+  border-color: #0b5fff;
+  background: #f3f8ff;
+}
+
+.method p {
+  margin: 2px 0 0;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #e5f8ee;
+  color: #0d7a45;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.error {
+  color: #b42318;
+}
+
+@media (max-width: 800px) {
+  .search-bar, .split, .flight, .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
