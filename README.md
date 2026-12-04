@@ -1,0 +1,30 @@
+# trip-desk-qe
+
+A small flight desk used to practice quality engineering. Search a route, pick an airline fare, fill passenger identity, then pay. The booking stores the payment method and `PAID`. Card numbers typed on the payment page stay in the browser and are not sent to the API.
+
+## Layout
+
+- `app/` — Spring Boot API on port 8080
+- `web/` — Vite React UI on port 5173, proxying `/api` to the API
+- `tests/` — Selenium UI tests
+- `docker-compose.yml` — Postgres 16
+
+## Run
+
+```bash
+docker compose up -d
+cd app && mvn spring-boot:run
+cd web && npm install && npm run dev
+```
+
+Open http://localhost:5173. The API is http://localhost:8080 and Postgres is on localhost:5433 (`tripdesk` / `tripdesk`).
+
+API routes: `GET /api/trips`, `GET /api/trips/{id}`, `POST /api/bookings`, `GET /api/bookings`. Health is `GET /actuator/health`.
+
+## UI tests
+
+```bash
+cd tests && mvn test
+```
+
+Point the suite at another UI with `-DbaseUrl=http://localhost:5173`. Headless Chrome is `-Dheadless=true`.
