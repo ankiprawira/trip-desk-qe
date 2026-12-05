@@ -1,8 +1,5 @@
 package qe.tripdesk.ui;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.time.LocalDate;
 import org.junit.jupiter.api.Test;
 import qe.tripdesk.ui.pages.BookingsPage;
 import qe.tripdesk.ui.pages.PassengerPage;
@@ -10,6 +7,7 @@ import qe.tripdesk.ui.pages.PaymentPage;
 import qe.tripdesk.ui.pages.ResultsPage;
 import qe.tripdesk.ui.pages.SearchPage;
 import qe.tripdesk.ui.support.UiTestBase;
+import qe.tripdesk.dto.Passenger;
 
 class FlightBookingTest extends UiTestBase {
 
@@ -21,32 +19,42 @@ class FlightBookingTest extends UiTestBase {
     searchPage.selectDestinationCity("Bali");
     searchPage.selectDate();
     searchPage.clickSearch();
-//    searchPage.open();
-//    searchPage.origin("Jakarta");
-//    searchPage.destination("Bali");
-//    searchPage.date(LocalDate.now().toString());
-//    searchPage.search();
-//
-//    ResultsPage resultsPage = new ResultsPage();
-//    resultsPage.selectFlight("IU-770");
-//
-//    PassengerPage passengerPage = new PassengerPage();
-//    passengerPage.title("Ms");
-//    passengerPage.fullName("Ayu Putri");
-//    passengerPage.nationality("Indonesia");
-//    passengerPage.birthDate("1996-04-12");
-//    passengerPage.idType("KTP");
-//    passengerPage.idNumber("3174001204960001");
-//    passengerPage.email("ayu.putri@example.com");
-//    passengerPage.phone("081234567890");
-//    passengerPage.continueToPayment();
-//
-//    PaymentPage paymentPage = new PaymentPage();
-//    paymentPage.method("VIRTUAL_ACCOUNT");
-//    paymentPage.pay();
-//    paymentPage.viewBookings();
-//
-//    BookingsPage bookingsPage = new BookingsPage();
-//    assertTrue(bookingsPage.listsPassenger("Ayu Putri"));
+
+    ResultsPage resultsPage = new ResultsPage();
+    resultsPage.selectFlight("IU-770");
+
+    Passenger passenger = Passenger.builder()
+        .title("Mr")
+        .firstName("Ayu")
+        .lastName("Putri")
+        .nationality("Indonesia")
+        .birthDate("2001-10-23")
+        .idType("KTP")
+        .idNumber("3174001204960001")
+        .email("ayu.putri@example.com")
+        .phone("081234567890")
+        .build();
+
+    PassengerPage passengerPage = new PassengerPage();
+    passengerPage.selectTitle(passenger.getTitle());
+    passengerPage.fillFullname(passenger.getFullName());
+    passengerPage.fillNationality(passenger.getNationality());
+    passengerPage.fillBirthDate(passenger.getBirthDate());
+    passengerPage.selectIdType(passenger.getIdType());
+    passengerPage.fillIdNumber(passenger.getIdNumber());
+    passengerPage.fillEmail(passenger.getEmail());
+    passengerPage.fillPhone(passenger.getPhone());
+    passengerPage.clickContinueToPayment();
+
+    PaymentPage paymentPage = new PaymentPage();
+    paymentPage.selectPaymentMethod("VIRTUAL_ACCOUNT");
+    paymentPage.clickPay();
+
+    searchPage.open();
+    searchPage.clickMyBookings();
+
+   BookingsPage bookingsPage = new BookingsPage();
+   bookingsPage.assertBookingsPage();
+   bookingsPage.assertFirstTripCard(passenger.getFullName(), "IU-770");
   }
 }

@@ -4,22 +4,16 @@ import org.openqa.selenium.By;
 
 public class PaymentPage extends BasePage {
 
-  private final By pay = By.xpath("//button[starts-with(normalize-space(), 'Pay')]");
-  private final By confirmation = By.tagName("h1");
-
-  public void method(String paymentMethod) {
-    click(By.cssSelector("input[name='paymentMethod'][value='" + paymentMethod + "']"));
+  private final By PAY_BUTTON_XPATH = By.xpath("//button[@type='submit' and contains(text(), 'Pay')]");
+  private By PAYMENT_METHOD_XPATH(String method){
+    return By.xpath(String.format("//label[contains(@class, 'method')]/input[@value='%s']", method));
   }
 
-  public void pay() {
-    click(pay);
+  public void clickPay() {
+    click(PAY_BUTTON_XPATH);
   }
 
-  public String confirmation() {
-    return text(confirmation);
-  }
-
-  public void viewBookings() {
-    click(By.xpath("//button[normalize-space()='View my bookings']"));
+  public void selectPaymentMethod(String paymentMethod) {
+    click(PAYMENT_METHOD_XPATH(paymentMethod));
   }
 }

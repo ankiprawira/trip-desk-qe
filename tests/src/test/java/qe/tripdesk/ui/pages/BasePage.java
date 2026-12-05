@@ -53,7 +53,7 @@ public abstract class BasePage {
 
   protected void selectByValue(By locator, String value) {
     var element = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
-    new Select(element).selectByValue(value);
+    new Select(element).selectByVisibleText(value);
   }
 
   protected String text(By locator) {

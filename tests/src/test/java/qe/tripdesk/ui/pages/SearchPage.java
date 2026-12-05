@@ -21,6 +21,7 @@ public class SearchPage extends BasePage {
   private By DATE_BUTTON_XPATH(String date) {
     return By.xpath(String.format("//*[@class='calendar-pop']//*[@class='calendar-grid']/button[@data-date='%s']", date));
   }
+  private final By MYBOOKINGS_BUTTON_XPATH = By.xpath("//*[@href='/bookings']");
 
   public void open() {
     open("/");
@@ -58,25 +59,8 @@ public class SearchPage extends BasePage {
     pause(2500);
   }
 
-  public void origin(String city) {
-    click(By.cssSelector("[data-testid='origin']"));
-    click(By.cssSelector("[data-testid='origin-list'] [data-city='" + city + "']"));
-    click(By.xpath("//button[normalize-space()='Confirm origin']"));
-  }
-
-  public void destination(String city) {
-    click(By.cssSelector("[data-testid='destination']"));
-    click(By.cssSelector("[data-testid='destination-list'] [data-city='" + city + "']"));
-    click(By.xpath("//button[normalize-space()='Confirm destination']"));
-  }
-
-  public void date(String isoDate) {
-    click(By.cssSelector("[data-testid='depart-date']"));
-    click(By.cssSelector("[data-date='" + isoDate + "']"));
-    click(By.xpath("//button[normalize-space()='Confirm departure date']"));
-  }
-
-  public void search() {
-    click(SEARCH_BUTTON_XPATH);
+  public void clickMyBookings() {
+    click(MYBOOKINGS_BUTTON_XPATH);
+    pause(1500);
   }
 }
