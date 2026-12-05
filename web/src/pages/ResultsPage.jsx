@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { durationLabel, formatMoney, formatTime, searchTrips } from "../api";
 
 const SORTS = [
@@ -14,6 +14,7 @@ function durationMinutes(trip) {
 
 export default function ResultsPage() {
   const [params] = useSearchParams();
+  const navigate = useNavigate();
   const origin = params.get("origin") || "";
   const destination = params.get("destination") || "";
   const date = params.get("date") || "";
@@ -79,7 +80,13 @@ export default function ResultsPage() {
         </button>
       </div>
       {error && <p className="error">{error}</p>}
-      {loading && <p>Looking up airlines…</p>}
+      {loading && (
+        <div className="loading-overlay" role="status" aria-live="polite">
+          <div className="loading-card">
+            <p>Looking up airlines…</p>
+          </div>
+        </div>
+      )}
       {!loading && !error && trips.length === 0 && <p>No flights on this date. Try Jakarta to Bali today.</p>}
       <ul className="flights">
         {visible.map((trip) => (
@@ -107,9 +114,17 @@ export default function ResultsPage() {
               </div>
             </div>
             <div className="fare">
-              <strong>{formatMoney(trip.priceCents)}</strong>
-              <p>/ passenger</p>
-              <Link to={`/book/${trip.id}?${params.toString()}`}>Select</Link>
+              <div>
+                <strong>{formatMoney(trip.priceCents)}</strong>
+                <p>/ passenger</p>
+              </div>
+              <button
+                type="button"
+                className="select-flight"
+                onClick={() => navigate(`/book/${trip.id}?${params.toString()}`)}
+              >
+                Select
+              </button>
             </div>
           </li>
         ))}
