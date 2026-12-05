@@ -13,6 +13,20 @@ class FlightBookingTest extends UiTestBase {
 
   @Test
   void bookAFlightAndSeeItInMyBookings() {
+    String flightNumber = "IU-770";
+    String paymentMethod = "VIRTUAL_ACCOUNT";
+    Passenger passenger = Passenger.builder()
+        .title("Mr")
+        .firstName("Anki")
+        .lastName("Prawira")
+        .nationality("Indonesia")
+        .birthDate("2001-10-23")
+        .idType("KTP")
+        .idNumber("3174001204912345")
+        .email("anki.prawira@example.com")
+        .phone("081234567890")
+        .build();
+
     SearchPage searchPage = new SearchPage();
     searchPage.open();
     searchPage.selectOriginCity("Jakarta");
@@ -21,19 +35,8 @@ class FlightBookingTest extends UiTestBase {
     searchPage.clickSearch();
 
     ResultsPage resultsPage = new ResultsPage();
-    resultsPage.selectFlight("IU-770");
+    resultsPage.selectFlight(flightNumber);
 
-    Passenger passenger = Passenger.builder()
-        .title("Mr")
-        .firstName("Ayu")
-        .lastName("Putri")
-        .nationality("Indonesia")
-        .birthDate("2001-10-23")
-        .idType("KTP")
-        .idNumber("3174001204960001")
-        .email("ayu.putri@example.com")
-        .phone("081234567890")
-        .build();
 
     PassengerPage passengerPage = new PassengerPage();
     passengerPage.selectTitle(passenger.getTitle());
@@ -47,14 +50,20 @@ class FlightBookingTest extends UiTestBase {
     passengerPage.clickContinueToPayment();
 
     PaymentPage paymentPage = new PaymentPage();
-    paymentPage.selectPaymentMethod("VIRTUAL_ACCOUNT");
+    paymentPage.selectPaymentMethod(paymentMethod);
     paymentPage.clickPay();
 
     searchPage.open();
     searchPage.clickMyBookings();
 
-   BookingsPage bookingsPage = new BookingsPage();
-   bookingsPage.assertBookingsPage();
-   bookingsPage.assertFirstTripCard(passenger.getFullName(), "IU-770");
-  }
+    BookingsPage bookingsPage = new BookingsPage();
+    bookingsPage.assertBookingsPage();
+    bookingsPage.assertFirstTripCard(passenger.getFullName(), flightNumber);
+
+    bookingsPage.assertStoredBooking(
+      passenger.getEmail(),
+      passenger.getFullName(),
+      flightNumber,
+      paymentMethod);
+    }
 }

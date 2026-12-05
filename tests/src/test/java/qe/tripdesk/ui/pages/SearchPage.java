@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import org.openqa.selenium.By;
 
-import static java.lang.Thread.sleep;
+
 
 public class SearchPage extends BasePage {
 
