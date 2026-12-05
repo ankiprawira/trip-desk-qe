@@ -2,8 +2,7 @@
 
 A small flight desk used to practice quality engineering. Search a route, pick an airline fare, fill passenger identity, then pay. The booking stores the payment method and `PAID`. Card numbers typed on the payment page stay in the browser and are not sent to the API.
 
-<img width="1440" height="778" alt="image" src="https://github.com/user-attachments/assets/a7bda909-4ee9-441b-93f6-78fb7c02ac9d" />
-
+<img width="1440" height="778" alt="image" src="https://github.com/user-attachments/assets/c46766b3-a1ad-4fbf-8b96-ed258c93e8de" />
 
 ## Tech stack
 
