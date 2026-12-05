@@ -21,6 +21,8 @@ A small flight desk used to practice quality engineering. Search a route, pick a
 
 ## Run
 
+Install Java 17, Maven, Node.js, Docker, and Chrome. Start each part in its own terminal, from the repo root.
+
 ```bash
 docker compose up -d
 cd app && mvn spring-boot:run
