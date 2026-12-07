@@ -1,5 +1,6 @@
 package qe.tripdesk.ui;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import qe.tripdesk.ui.pages.BookingsPage;
 import qe.tripdesk.ui.pages.PassengerPage;
@@ -12,6 +13,7 @@ import qe.tripdesk.dto.Passenger;
 class FlightBookingTest extends UiTestBase {
 
   @Test
+  @DisplayName("Book Flight Jakarta to Bali and see the paid booking")
   void bookAFlightAndSeeItInMyBookings() {
     String flightNumber = "IU-770";
     String paymentMethod = "VIRTUAL_ACCOUNT";
@@ -36,7 +38,6 @@ class FlightBookingTest extends UiTestBase {
 
     ResultsPage resultsPage = new ResultsPage();
     resultsPage.selectFlight(flightNumber);
-
 
     PassengerPage passengerPage = new PassengerPage();
     passengerPage.selectTitle(passenger.getTitle());

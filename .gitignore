@@ -38,3 +38,8 @@ logs/
 surefire-reports/
 test-output/
 screenshots/
+
+# Allure (CLI cache and results written outside target/)
+.allure/
+allure-results/
+allure-report/
