@@ -9,7 +9,7 @@ A small flight desk used to practice quality engineering. Search a route, pick a
 - **API:** Java 17, Spring Boot 3.4, JDBC, Bean Validation, Actuator, Maven
 - **Database:** PostgreSQL 16
 - **UI:** React 18, React Router 6, Vite 6
-- **UI tests:** Selenium 4, JUnit 5, Spring JDBC, PostgreSQL driver, Maven, Chrome
+- **UI tests:** Selenium 4, JUnit 5, Allure 2, Spring JDBC, PostgreSQL driver, Maven, Chrome
 
 ## Layout
 
@@ -38,6 +38,12 @@ Postgres, the API, and the UI need to be running. The suite books a flight in th
 
 ```bash
 cd tests && mvn test
+```
+
+The same run writes Allure results to `tests/target/allure-results`. Open the report with:
+
+```bash
+cd tests && mvn allure:serve
 ```
 
 Point the suite at another UI with `-DbaseUrl=http://localhost:5173`. Headless Chrome is `-Dheadless=true`. The database connection is the same as the app: localhost:5433, database `tripdesk`, user `tripdesk`, password `tripdesk`.
