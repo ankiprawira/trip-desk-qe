@@ -47,3 +47,17 @@ cd tests && mvn allure:serve
 ```
 
 Point the suite at another UI with `-DbaseUrl=http://localhost:5173`. Headless Chrome is `-Dheadless=true`. The database connection is the same as the app: localhost:5433, database `tripdesk`, user `tripdesk`, password `tripdesk`.
+
+## CI
+
+The `tests` workflow in `.github/workflows/tests.yml` runs when you started from the Actions tab (**Run workflow**).
+
+On `ubuntu-latest` it installs Java 17, Node 20, and Chrome, then starts the same three processes the suite needs:
+
+1. Postgres with `docker compose up -d --wait`
+2. The API with `mvn spring-boot:run`, waiting for `GET /actuator/health`
+3. The web app with `npm ci` and `npm run dev`, waiting for http://localhost:5173
+
+The tests then run with `BASE_URL=http://localhost:5173` and `HEADLESS=true`. If the API or the web app never responds, that step prints its log and the job stops before the tests.
+
+The job uploads a `test-reports` artifact after the tests, including when they fail. It contains `tests/target/surefire-reports/` and `tests/target/allure-results/`. Download it from the run page. The Allure files are raw results; copy them into `tests/target/allure-results` and run `mvn allure:serve` to open the report.
