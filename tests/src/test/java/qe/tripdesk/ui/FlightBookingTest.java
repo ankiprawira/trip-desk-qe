@@ -123,4 +123,61 @@ class FlightBookingTest extends UiTestBase {
       flightNumber,
       paymentMethod);
   }
+
+  @Test
+  @DisplayName("Book Flight Jakarta to Bali and pay with credit card")
+  void bookAFlightAndPayWithCard() {
+    String flightNumber = "GA-402";
+    String paymentMethod = "CARD";
+    Passenger passenger = Passenger.builder()
+        .title("Mrs")
+        .firstName("Dewi")
+        .lastName("Kusuma")
+        .nationality("Indonesia")
+        .birthDate("1995-07-08")
+        .idType("KTP")
+        .idNumber("3174001204954321")
+        .email("dewi.kusuma@example.com")
+        .phone("081211223344")
+        .build();
+
+    SearchPage searchPage = new SearchPage();
+    searchPage.open();
+    searchPage.selectOriginCity("Jakarta");
+    searchPage.selectDestinationCity("Bali");
+    searchPage.selectDate();
+    searchPage.clickSearch();
+
+    ResultsPage resultsPage = new ResultsPage();
+    resultsPage.selectFlight(flightNumber);
+
+    PassengerPage passengerPage = new PassengerPage();
+    passengerPage.selectTitle(passenger.getTitle());
+    passengerPage.fillFullname(passenger.getFullName());
+    passengerPage.fillNationality(passenger.getNationality());
+    passengerPage.fillBirthDate(passenger.getBirthDate());
+    passengerPage.selectIdType(passenger.getIdType());
+    passengerPage.fillIdNumber(passenger.getIdNumber());
+    passengerPage.fillEmail(passenger.getEmail());
+    passengerPage.fillPhone(passenger.getPhone());
+    passengerPage.clickContinueToPayment();
+
+    PaymentPage paymentPage = new PaymentPage();
+    paymentPage.selectPaymentMethod(paymentMethod);
+    paymentPage.fillCard("4111111111111111", "12", "28");
+    paymentPage.clickPay();
+
+    searchPage.open();
+    searchPage.clickMyBookings();
+
+    BookingsPage bookingsPage = new BookingsPage();
+    bookingsPage.assertBookingsPage();
+    bookingsPage.assertFirstTripCard(passenger.getFullName(), flightNumber);
+
+    bookingsPage.assertStoredBooking(
+      passenger.getEmail(),
+      passenger.getFullName(),
+      flightNumber,
+      paymentMethod);
+  }
 }
