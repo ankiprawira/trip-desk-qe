@@ -67,4 +67,60 @@ class FlightBookingTest extends UiTestBase {
       flightNumber,
       paymentMethod);
     }
+
+  @Test
+  @DisplayName("Book Flight Jakarta to Surabaya and pay with e-wallet")
+  void bookAFlightAndPayWithWallet() {
+    String flightNumber = "QG-500";
+    String paymentMethod = "WALLET";
+    Passenger passenger = Passenger.builder()
+        .title("Ms")
+        .firstName("Sari")
+        .lastName("Wijaya")
+        .nationality("Indonesia")
+        .birthDate("1998-04-12")
+        .idType("KTP")
+        .idNumber("3174001204987654")
+        .email("sari.wijaya@example.com")
+        .phone("081298765432")
+        .build();
+
+    SearchPage searchPage = new SearchPage();
+    searchPage.open();
+    searchPage.selectOriginCity("Jakarta");
+    searchPage.selectDestinationCity("Surabaya");
+    searchPage.selectDate();
+    searchPage.clickSearch();
+
+    ResultsPage resultsPage = new ResultsPage();
+    resultsPage.selectFlight(flightNumber);
+
+    PassengerPage passengerPage = new PassengerPage();
+    passengerPage.selectTitle(passenger.getTitle());
+    passengerPage.fillFullname(passenger.getFullName());
+    passengerPage.fillNationality(passenger.getNationality());
+    passengerPage.fillBirthDate(passenger.getBirthDate());
+    passengerPage.selectIdType(passenger.getIdType());
+    passengerPage.fillIdNumber(passenger.getIdNumber());
+    passengerPage.fillEmail(passenger.getEmail());
+    passengerPage.fillPhone(passenger.getPhone());
+    passengerPage.clickContinueToPayment();
+
+    PaymentPage paymentPage = new PaymentPage();
+    paymentPage.selectPaymentMethod(paymentMethod);
+    paymentPage.clickPay();
+
+    searchPage.open();
+    searchPage.clickMyBookings();
+
+    BookingsPage bookingsPage = new BookingsPage();
+    bookingsPage.assertBookingsPage();
+    bookingsPage.assertFirstTripCard(passenger.getFullName(), flightNumber);
+
+    bookingsPage.assertStoredBooking(
+      passenger.getEmail(),
+      passenger.getFullName(),
+      flightNumber,
+      paymentMethod);
+  }
 }
