@@ -27,7 +27,7 @@ request=$(mktemp)
 body=$(mktemp)
 trap 'rm -f "$diff_file" "$labeled" "$index" "$request" "$body"' EXIT
 
-awk '
+awk -v labeled="$labeled" -v indexfile="$index" '
 function method_name(line,    name) {
   if (line ~ /;[[:space:]]*$/) return ""
   if (match(line, /^[[:space:]]*((public|protected|private|static|final|synchronized|native|abstract|default)[[:space:]]+)*[A-Za-z_][A-Za-z0-9_<>,.?[:space:]]+[[:space:]]+[A-Za-z_][A-Za-z0-9_]*[[:space:]]*\([^;]*\)[[:space:]]*\{?[[:space:]]*$/)) {
@@ -273,7 +273,7 @@ END {
   flush_hunk()
   flush_index()
 }
-' -v labeled="$labeled" -v indexfile="$index" "$diff_file"
+' "$diff_file"
 
 jq -n \
   --rawfile prompt <(printf '%s\n\nGit diff:\n' "$prompt"; cat "$labeled"; printf '\nTest index:\n'; cat "$index") \
