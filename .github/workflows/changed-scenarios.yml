@@ -1,0 +1,116 @@
+name: changed-scenarios
+
+on:
+  pull_request:
+
+jobs:
+  changed-scenarios:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      BASE_URL: http://localhost:5173
+      HEADLESS: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Select changed scenarios
+        id: select
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch origin "${BASE_REF}"
+          tests/scripts/changed-tests.sh
+          if [ -s tests/target/selected-tests.txt ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "Selected scenarios:"
+            cat tests/target/selected-tests.txt
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "No new or updated scenarios."
+          fi
+
+      - uses: actions/setup-java@v4
+        if: steps.select.outputs.run == 'true'
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - uses: actions/setup-node@v4
+        if: steps.select.outputs.run == 'true'
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - uses: browser-actions/setup-chrome@v1
+        if: steps.select.outputs.run == 'true'
+
+      - name: Start Postgres
+        if: steps.select.outputs.run == 'true'
+        run: docker compose up -d --wait
+
+      - name: Start API
+        if: steps.select.outputs.run == 'true'
+        run: |
+          mvn -f app/pom.xml spring-boot:run > api.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:8080/actuator/health && exit 0
+            sleep 2
+          done
+          cat api.log
+          exit 1
+
+      - name: Start web
+        if: steps.select.outputs.run == 'true'
+        run: |
+          npm ci --prefix web
+          npm run dev --prefix web > web.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:5173 && exit 0
+            sleep 1
+          done
+          cat web.log
+          exit 1
+
+      - name: Run selected scenarios
+        id: test
+        if: steps.select.outputs.run == 'true'
+        run: mvn -f tests/pom.xml test -Dtest="$(paste -sd, tests/target/selected-tests.txt)"
+
+      - name: Upload test reports
+        if: always() && steps.test.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            tests/target/surefire-reports/
+            tests/target/allure-results/
+          if-no-files-found: error
+
+      - name: Comment scenario results
+        if: always() && steps.select.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ steps.select.outputs.run }}" != "true" ]; then
+            tests/scripts/scenario-comment.sh --empty none > comment.md
+          elif ! compgen -G "tests/target/allure-results/*-result.json" > /dev/null; then
+            tests/scripts/scenario-comment.sh --empty missing > comment.md
+          else
+            tests/scripts/scenario-comment.sh tests/target/allure-results > comment.md
+          fi
+          marker="<!-- changed-scenarios -->"
+          body=$(printf '%s\n\n%s\n' "$marker" "$(cat comment.md)")
+          comment_id=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/issues/${{ github.event.pull_request.number }}/comments" \
+            --jq "map(select(.body | contains(\"${marker}\"))) | .[0].id // empty" | awk 'NF { print; exit }')
+          if [ -n "$comment_id" ]; then
+            gh api --method PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${comment_id}" -f body="$body"
+          else
+            gh pr comment "${{ github.event.pull_request.number }}" --body "$body"
+          fi
