@@ -106,7 +106,8 @@ jobs:
             tests/scripts/scenario-comment.sh tests/target/allure-results > comment.md
           fi
           marker="<!-- changed-scenarios -->"
-          body=$(printf '%s\n\n%s\n' "$marker" "$(cat comment.md)")
+          run_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          body=$(printf '%s\n\n%s\n\n[Workflow run](%s)\n' "$marker" "$(cat comment.md)" "$run_url")
           comment_id=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/issues/${{ github.event.pull_request.number }}/comments" \
             --jq "map(select(.body | contains(\"${marker}\"))) | .[0].id // empty" | awk 'NF { print; exit }')
           if [ -n "$comment_id" ]; then
