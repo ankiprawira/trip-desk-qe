@@ -13,7 +13,7 @@ import qe.tripdesk.dto.Passenger;
 class FlightBookingTest extends UiTestBase {
 
   @Test
-  @DisplayName("Book Flight Jakarta to Bali and see the paid booking")
+  @DisplayName("Book Flight Jakarta to Bali and see the paid bookings")
   void bookAFlightAndSeeItInMyBookings() {
     String flightNumber = "IU-770";
     String paymentMethod = "VIRTUAL_ACCOUNT";
