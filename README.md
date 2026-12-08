@@ -1,8 +1,8 @@
 # trip-desk-qe
 
-A small flight desk used to practice quality engineering. Search a route, pick an airline fare, fill passenger identity, then pay. The booking stores the payment method and `PAID`. Card numbers typed on the payment page stay in the browser and are not sent to the API.
+An AI-driven quality-engineering practice repo that implements an LLM quality gate. It includes a small custom flight search web app and the UI tests that cover it. The tests book a flight in the browser, then check the stored booking with a test-side DAO and passenger DTO. A manual CI run executes the full suite. On a pull request an LLM acts as the quality gate to select tests to run.
 
-<img width="1440" height="778" alt="image" src="https://github.com/user-attachments/assets/c46766b3-a1ad-4fbf-8b96-ed258c93e8de" />
+![image](https://github.com/user-attachments/assets/c46766b3-a1ad-4fbf-8b96-ed258c93e8de)
 
 ## Tech stack
 
@@ -50,9 +50,7 @@ Point the suite at another UI with `-DbaseUrl=http://localhost:5173`. Headless C
 
 ## CI
 
-The `tests` workflow in `.github/workflows/tests.yml` runs when you started from the Actions tab (**Run workflow**).
-
-On `ubuntu-latest` it installs Java 17, Node 20, and Chrome, then starts the same three processes the suite needs:
+**Run workflow** (Actions tab, `.github/workflows/tests.yml`) runs every scenario. On `ubuntu-latest` it installs Java 17, Node 20, and Chrome, then starts the same three processes the suite needs:
 
 1. Postgres with `docker compose up -d --wait`
 2. The API with `mvn spring-boot:run`, waiting for `GET /actuator/health`
@@ -61,3 +59,14 @@ On `ubuntu-latest` it installs Java 17, Node 20, and Chrome, then starts the sam
 The tests then run with `BASE_URL=http://localhost:5173` and `HEADLESS=true`. If the API or the web app never responds, that step prints its log and the job stops before the tests.
 
 The job uploads a `test-reports` artifact after the tests, including when they fail. It contains `tests/target/surefire-reports/` and `tests/target/allure-results/`. Download it from the run page. The Allure files are raw results; copy them into `tests/target/allure-results` and run `mvn allure:serve` to open the report.
+
+Pull requests use the LLM-based quality gate below instead of this full run.
+
+## LLM-based quality gate
+
+A pull request runs `.github/workflows/changed-scenarios.yml`. It diffs `tests/src/test/java/**/*Test.java` against the base branch and asks Gemini (`gemini-3.5-flash-lite`) which `@Test` methods are new or updated. Maven runs only those. No test changes skips the model and the app. A bad response fails the job. The key is the `GEMINI_API_KEY` secret. The job then uploads `test-reports` and comments on the pull request with pass, fail, and skip counts.
+
+```mermaid
+flowchart LR
+  pr[Pull request] --> diff[Test diff] --> gemini[Gemini select tests] --> run[Run selected tests] --> report[Test results]
+```
